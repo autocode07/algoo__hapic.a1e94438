@@ -154,7 +154,7 @@ class MarshmallowInputProcessor(InputProcessor):
         )
 
 
-class MarshmallowInputFilesProcessor(MarshmallowInputProcessor):
+class MarshmallowInputFilesProcessor():
     def process(self, data: dict):
         clean_data = self.clean_data(data)
         unmarshall = self.schema.load(clean_data)
