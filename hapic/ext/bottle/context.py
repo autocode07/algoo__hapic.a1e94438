@@ -104,8 +104,12 @@ class BottleContext(BaseContext):
     ) -> RouteRepresentation:
         if not self.app.routes:
             raise NoRoutesException('There is no routes in your bottle app')
-
-        reference = decorated_controller.reference
+        # TODO BS 20171010: Raise exception or print error ? see #10
+        raise RouteNotFound(
+            'Decorated route "{}" was not found in bottle routes'.format(
+                decorated_controller.name,
+            )
+        )
         for route in self.app.routes:
             route_token = getattr(
                 route.callback,
@@ -123,12 +127,8 @@ class BottleContext(BaseContext):
                     method=route.method.lower(),
                     original_route_object=route,
                 )
-        # TODO BS 20171010: Raise exception or print error ? see #10
-        raise RouteNotFound(
-            'Decorated route "{}" was not found in bottle routes'.format(
-                decorated_controller.name,
-            )
-        )
+
+        reference = decorated_controller.reference
 
     def get_swagger_path(self, contextualised_rule: str) -> str:
         return BOTTLE_RE_PATH_URL.sub(r'{\1}', contextualised_rule)
