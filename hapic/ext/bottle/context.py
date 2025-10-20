@@ -102,8 +102,6 @@ class BottleContext(BaseContext):
         self,
         decorated_controller: DecoratedController,
     ) -> RouteRepresentation:
-        if not self.app.routes:
-            raise NoRoutesException('There is no routes in your bottle app')
 
         reference = decorated_controller.reference
         for route in self.app.routes:
