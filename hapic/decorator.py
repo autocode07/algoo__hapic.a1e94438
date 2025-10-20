@@ -320,12 +320,12 @@ class InputQueryControllerWrapper(InputControllerWrapper):
 
                 if parameter_name in self.as_list:
                     query_parameters[parameter_name] = \
-                        request_parameters.query_parameters.getall(
+                        request_parameters.query_parameters.get(
                             parameter_name,
                         )
                 else:
                     query_parameters[parameter_name] = \
-                        request_parameters.query_parameters.get(
+                        request_parameters.query_parameters.getall(
                             parameter_name,
                         )
             return query_parameters
